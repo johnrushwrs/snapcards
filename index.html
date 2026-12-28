@@ -4,148 +4,467 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SnapCards — Spaced-Repetition Flashcards &amp; Pet Boss Battles</title>
-  <meta name="description" content="Master languages, exams, trivia, and coding with offline-first spaced-repetition flashcards and animated pet boss battles." />
+  <meta name="description" content="Turn daily flashcards into pet boss battles. 23 free offline starter decks, smart spaced repetition, daily quests, wardrobe customization, and 100% privacy." />
+  <meta property="og:title" content="SnapCards — Flashcards Meet Pet Boss Battles" />
+  <meta property="og:description" content="Master languages, coding, exams, and trivia with animated pet companions, boss battles, and 23 free offline starter decks." />
+  <meta property="og:image" content="screenshots/03_boss_battle.png" />
   <style>
     :root {
-      --bg: #0f1024;
-      --surface: #181a36;
-      --surface-2: #21244a;
-      --ink: #f8fafc;
-      --muted: #b6bdd8;
-      --accent: #a855f7;
-      --accent-2: #38bdf8;
+      --bg: #f5f4ff;
+      --surface: #ffffff;
+      --surface-soft: #edeaff;
+      --ink: #1b1742;
+      --muted: #56527c;
+      --accent: #5b46f5;
+      --accent-2: #7c3aed;
       --gold: #facc15;
-      --border: rgba(255, 255, 255, 0.12);
+      --gold-ink: #2c2000;
+      --emerald: #10b981;
+      --border: rgba(27, 23, 66, 0.10);
+      --shadow: 0 18px 50px rgba(34, 24, 96, 0.12);
+      --phone-bezel: #161426;
     }
-    @media (prefers-color-scheme: light) {
+    @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #f6f4ff;
-        --surface: #ffffff;
-        --surface-2: #f0ecff;
-        --ink: #1e1b4b;
-        --muted: #52527a;
-        --accent: #7c3aed;
-        --accent-2: #0284c7;
-        --gold: #d97706;
-        --border: rgba(30, 27, 75, 0.12);
+        --bg: #0c0d1f;
+        --surface: #151733;
+        --surface-soft: #1f2249;
+        --ink: #f8fafc;
+        --muted: #b6badd;
+        --accent: #8b74ff;
+        --accent-2: #a855f7;
+        --gold: #facc15;
+        --gold-ink: #1e1500;
+        --emerald: #34d399;
+        --border: rgba(255, 255, 255, 0.11);
+        --shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+        --phone-bezel: #090912;
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, rgba(168,85,247,0.18), transparent 45%), var(--bg);
+      background:
+        radial-gradient(900px 500px at 88% -5%, rgba(124, 58, 237, 0.18), transparent 60%),
+        radial-gradient(700px 450px at 5% 18%, rgba(56, 189, 248, 0.12), transparent 55%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 880px;
+    a { color: inherit; }
+
+    /* Sticky Top Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-    header {
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 24px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 900;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       letter-spacing: -0.02em;
-    }
-    nav a {
-      color: var(--muted);
       text-decoration: none;
-      font-weight: 600;
-      margin-left: 18px;
-      font-size: 0.95rem;
     }
-    nav a:hover { color: var(--ink); }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5b46f5, #a855f7);
+      display: grid;
+      place-items: center;
+      color: #facc15;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 0 rgba(49, 32, 145, 0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: var(--gold-ink) !important;
+      font-weight: 900;
+      box-shadow: 0 3px 0 #ca8a04;
+      transition: transform 0.12s ease;
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 40px 28px;
-      text-align: center;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+      padding: 56px 0 44px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 44px;
     }
-    .badge {
-      display: inline-block;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: var(--surface-soft);
       color: var(--accent);
       font-weight: 800;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 5vw, 2.9rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
+      margin: 0 0 16px;
+      font-size: clamp(2.25rem, 4.6vw, 3.45rem);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 900;
     }
-    .subtitle {
-      max-width: 600px;
-      margin: 0 auto 24px;
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      margin: 0 0 26px;
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1.1rem;
+      max-width: 520px;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: 12px;
+      margin-bottom: 24px;
     }
     .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 14px;
-      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 0.98rem;
       text-decoration: none;
-      font-size: 0.96rem;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
+      background: linear-gradient(135deg, #5b46f5, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #3b26a8, 0 12px 28px rgba(91, 70, 245, 0.32);
     }
+    .btn-primary:hover { transform: translateY(-2px); }
     .btn-secondary {
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--ink);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-top: 28px;
+    .btn-secondary:hover { transform: translateY(-2px); }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
     }
-    .card {
+    .trust-pills span {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
-    .card h3 {
-      margin: 0 0 6px;
-      font-size: 1.05rem;
+
+    /* Hero 3-Phone Fan */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 490px;
     }
-    .card p {
+    .phone {
+      width: 242px;
+      border-radius: 34px;
+      padding: 9px;
+      background: var(--phone-bezel);
+      box-shadow: 0 26px 60px rgba(15, 10, 50, 0.34), 0 0 0 1px rgba(255,255,255,0.12) inset;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: zoom-in;
+    }
+    .phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 26px;
+    }
+    .phone-hero-center {
+      position: relative;
+      z-index: 3;
+      width: 256px;
+    }
+    .phone-hero-left {
+      position: absolute;
+      left: 0;
+      top: 44px;
+      width: 205px;
+      transform: rotate(-8deg);
+      z-index: 2;
+      opacity: 0.96;
+    }
+    .phone-hero-right {
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 205px;
+      transform: rotate(8deg);
+      z-index: 2;
+      opacity: 0.96;
+    }
+    .phone-hero-center:hover { transform: translateY(-6px) scale(1.02); }
+    .phone-hero-left:hover { transform: rotate(-5deg) translateY(-6px); z-index: 4; }
+    .phone-hero-right:hover { transform: rotate(5deg) translateY(-6px); z-index: 4; }
+
+    /* Stats Strip */
+    .stats-strip {
+      margin: 20px 0 64px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Section Header */
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.14;
+    }
+    .section-head p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.94rem;
+      font-size: 1.02rem;
     }
+
+    /* Alternating CUJ Showcase Rows (Duolingo + Finch pattern) */
+    .cuj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 72px;
+      margin-bottom: 84px;
+    }
+    .cuj-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .cuj-row.reverse .cuj-visual { order: -1; }
+    .cuj-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cuj-copy h3 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+    .cuj-copy p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .cuj-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cuj-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .check {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--emerald) 18%, transparent);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+    .cuj-visual {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .cuj-backdrop {
+      position: relative;
+      padding: 26px 42px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, var(--surface-soft), color-mix(in srgb, var(--accent) 14%, var(--surface)));
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .cuj-backdrop .phone {
+      width: 264px;
+    }
+    .cuj-backdrop .phone:hover {
+      transform: translateY(-5px);
+    }
+
+    /* 3-Phone Gallery for Deck Hub, Stats, Themes */
+    .gallery-section {
+      margin-bottom: 84px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .gallery-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 24px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease;
+    }
+    .gallery-card:hover { transform: translateY(-4px); }
+    .gallery-card .phone {
+      width: 224px;
+      margin-bottom: 18px;
+    }
+    .gallery-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.14rem;
+      font-weight: 900;
+    }
+    .gallery-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Bottom CTA Banner */
+    .bottom-cta {
+      background: linear-gradient(135deg, #4f3df0, #7c3aed 60%, #9333ea);
+      color: #ffffff;
+      border-radius: 30px;
+      padding: 48px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(79, 61, 240, 0.35);
+      margin-bottom: 48px;
+    }
+    .bottom-cta h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .bottom-cta p {
+      margin: 0 auto 24px;
+      max-width: 540px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.04rem;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--gold-ink);
+      box-shadow: 0 5px 0 #ca8a04;
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+
     footer {
-      margin-top: 44px;
-      padding-top: 20px;
+      padding: 24px 0 44px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
       color: var(--muted);
       font-size: 0.9rem;
@@ -153,68 +472,298 @@
     footer a {
       color: var(--muted);
       text-decoration: none;
+      font-weight: 600;
     }
     footer a:hover { color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 8, 22, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 90vh;
+      max-width: 92vw;
+      border-radius: 26px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 34px;
+      }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .cta-row, .trust-pills { justify-content: center; }
+      .hero-stage { min-height: 440px; }
+      .phone-hero-left { left: 4%; width: 175px; }
+      .phone-hero-right { right: 4%; width: 175px; }
+      .phone-hero-center { width: 225px; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .cuj-row, .cuj-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .cuj-row.reverse .cuj-visual { order: 0; }
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .phone-hero-left, .phone-hero-right { display: none; }
+      .cuj-backdrop { padding: 20px; }
+      .cuj-backdrop .phone { width: 235px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">SnapCards</div>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="mailto:support@snapcards.app">Support</a>
-      </nav>
-    </header>
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">⚡</span>
+        <span>SnapCards</span>
+      </a>
+      <div class="nav-links">
+        <a href="#journeys">How it works</a>
+        <a href="#more-screens">More screens</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.johnrongrong.snapcards">Get on Google Play</a>
+      </div>
+    </nav>
+  </div>
 
+  <main class="container">
+    <!-- Hero -->
     <section class="hero">
-      <div class="badge">Offline-First Flashcards &amp; RPG Study</div>
-      <h1>Study faster. Level up your pet. Defeat daily bosses.</h1>
-      <p class="subtitle">
-        SnapCards combines proven spaced-repetition flashcards with animated animal companions,
-        tactile boss battles, and 23 ready-to-study offline decks — with zero accounts or tracking.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.johnrongrong.snapcards">Get it on Google Play</a>
-        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+      <div>
+        <div class="eyebrow">Offline-First Flashcards &amp; Pet RPG</div>
+        <h1>Turn daily flashcards into <span class="gradient-text">pet boss battles.</span></h1>
+        <p class="hero-sub">
+          SnapCards pairs proven spaced repetition with animated animal companions,
+          tactile boss fights, and 23 free offline starter decks — with zero sign-ups or ads.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.johnrongrong.snapcards">
+            ▶ Get it on Google Play
+          </a>
+          <a class="btn btn-secondary" href="#journeys">See it in action ↓</a>
+        </div>
+        <div class="trust-pills">
+          <span>✓ 23 Free Offline Decks</span>
+          <span>✓ No Account Needed</span>
+          <span>✓ 100% Private &amp; Ad-Free</span>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-label="SnapCards app preview screenshots">
+        <div class="phone phone-hero-left" data-lightbox="screenshots/02_home.png">
+          <img src="screenshots/02_home.png" alt="SnapCards Home screen with Battle Decks, Daily Quests, and Starter Decks" />
+        </div>
+        <div class="phone phone-hero-center" data-lightbox="screenshots/03_boss_battle.png">
+          <img src="screenshots/03_boss_battle.png" alt="SnapCards Boss Battle Arena with Cat companion fighting Oni Boss during Spanish quiz" />
+        </div>
+        <div class="phone phone-hero-right" data-lightbox="screenshots/04_wardrobe.png">
+          <img src="screenshots/04_wardrobe.png" alt="SnapCards Wardrobe and Skins screen with live pet preview" />
+        </div>
       </div>
     </section>
 
-    <section id="features" class="grid">
-      <div class="card">
-        <h3>23 Free Offline Starter Decks</h3>
-        <p>Start immediately with curated decks for languages, coding, exams, science, and world trivia — or build custom decks.</p>
+    <!-- Highlights Strip -->
+    <section class="stats-strip" aria-label="Key highlights">
+      <div>
+        <div class="stat-num">23+</div>
+        <div class="stat-label">Free Offline Starter Decks</div>
       </div>
-      <div class="card">
-        <h3>Smart Spaced Repetition</h3>
-        <p>Adaptive review scheduling keeps due cards front and center, with Practice Mistakes and Cram Ahead drills.</p>
+      <div>
+        <div class="stat-num">10</div>
+        <div class="stat-label">Pet Evolution Stages</div>
       </div>
-      <div class="card">
-        <h3>Pet Companions &amp; Boss Battles</h3>
-        <p>Every right answer launches a strike against the daily boss. Build crit streaks, evolve your companion, and earn Star Points.</p>
+      <div>
+        <div class="stat-num">7</div>
+        <div class="stat-label">Tactile Theme Bundles</div>
       </div>
-      <div class="card">
-        <h3>Wardrobe &amp; 7 Themes</h3>
-        <p>Customize your companion with skins, hats, and outfits, and switch between 7 vibrant light and dark theme bundles.</p>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">Accounts, Ads, or Trackers</div>
       </div>
-      <div class="card">
-        <h3>Daily Quests &amp; Study Stats</h3>
-        <p>Track your 30-day review heatmap, card maturity, retention rate, and 7-day forecast right on your device.</p>
+    </section>
+
+    <!-- Alternating CUJ Showcase -->
+    <section id="journeys">
+      <div class="section-head">
+        <h2>Designed to make studying stick</h2>
+        <p>Every screen is built for fast one-handed sessions, instant dopamine feedback, and long-term memory retention. Tap any phone to view full size.</p>
       </div>
-      <div class="card">
-        <h3>100% Private &amp; Offline</h3>
-        <p>No sign-up, no ads, and no personal data collection. All your decks and study history stay locally on your device.</p>
+
+      <div class="cuj-list">
+        <!-- CUJ 1: Onboarding -->
+        <div class="cuj-row">
+          <div class="cuj-copy">
+            <span class="cuj-tag">Instant Onboarding</span>
+            <h3>Pick your topics and start battling in 10 seconds</h3>
+            <p>No lengthy sign-up walls or blank screens. Choose up to 3 topics on first launch — from Spanish and Japanese to AI &amp; Tech, Personal Finance, or Medical Anatomy — and land straight on playable decks.</p>
+            <ul class="cuj-bullets">
+              <li><span class="check">✓</span> Curated starter decks across Languages, STEM, Exams &amp; Trivia</li>
+              <li><span class="check">✓</span> Each deck pairs automatically with its own animated companion</li>
+              <li><span class="check">✓</span> Skip anytime or build your own custom flashcard decks</li>
+            </ul>
+          </div>
+          <div class="cuj-visual">
+            <div class="cuj-backdrop">
+              <div class="phone" data-lightbox="screenshots/01_onboarding.png">
+                <img src="screenshots/01_onboarding.png" alt="SnapCards first-launch topic picker showing Spanish and AI & Tech selected" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUJ 2: Home & Quests -->
+        <div class="cuj-row reverse">
+          <div class="cuj-copy">
+            <span class="cuj-tag">Daily Habit Loop</span>
+            <h3>Your decks, pet health, and daily quests in one glance</h3>
+            <p>See exactly what's due today, keep your companions healthy with daily reviews, claim Star Points from micro-quests, and add new starter decks with a single tap.</p>
+            <ul class="cuj-bullets">
+              <li><span class="check">✓</span> Live pet HP bars keep your daily study streak motivating</li>
+              <li><span class="check">✓</span> Daily Quests reward Star Points (★) for combos and reviews</li>
+              <li><span class="check">✓</span> 1-tap category filters and instant search across 23+ decks</li>
+            </ul>
+          </div>
+          <div class="cuj-visual">
+            <div class="cuj-backdrop">
+              <div class="phone" data-lightbox="screenshots/02_home.png">
+                <img src="screenshots/02_home.png" alt="SnapCards Home screen showing Battle Decks, Daily Quests, and 2x2 Starter Decks" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUJ 3: Boss Battle -->
+        <div class="cuj-row">
+          <div class="cuj-copy">
+            <span class="cuj-tag">Spaced-Repetition Combat</span>
+            <h3>Every right answer hits the Boss. Streaks trigger crits.</h3>
+            <p>Answer multiple-choice or classic flip flashcards to launch boomerangs, giant mallets, shurikens, or frying pans at the Oni Boss — with randomized impact animations, crisp sound effects, and boss KO celebrations.</p>
+            <ul class="cuj-bullets">
+              <li><span class="check">✓</span> True SRS scheduling surfaces due cards right before you forget</li>
+              <li><span class="check">✓</span> Randomized Boss Hit, Animal Hit, and Boss KO 60fps animations</li>
+              <li><span class="check">✓</span> Quick-edit any card mid-session without losing your streak</li>
+            </ul>
+          </div>
+          <div class="cuj-visual">
+            <div class="cuj-backdrop">
+              <div class="phone" data-lightbox="screenshots/03_boss_battle.png">
+                <img src="screenshots/03_boss_battle.png" alt="SnapCards live Boss Battle Arena with Spanish flashcard quiz" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUJ 4: Wardrobe -->
+        <div class="cuj-row reverse">
+          <div class="cuj-copy">
+            <span class="cuj-tag">Wardrobe &amp; Rewards</span>
+            <h3>Unlock skins, hats, and Streak Shields with Star Points</h3>
+            <p>Tap your Star Points (★) balance anytime to jump straight into the Wardrobe. Mix-and-match skins, hats, outfits, and accessories with live try-on previews before spending a single point.</p>
+            <ul class="cuj-bullets">
+              <li><span class="check">✓</span> Live try-on preview for every locked or unlocked cosmetic</li>
+              <li><span class="check">✓</span> Switch seamlessly between all your deck companions</li>
+              <li><span class="check">✓</span> Equip Streak &amp; HP Shields to protect busy days</li>
+            </ul>
+          </div>
+          <div class="cuj-visual">
+            <div class="cuj-backdrop">
+              <div class="phone" data-lightbox="screenshots/04_wardrobe.png">
+                <img src="screenshots/04_wardrobe.png" alt="SnapCards Wardrobe & Skins screen with live companion preview and Streak Shield" loading="lazy" />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- 3-Phone Gallery: Deck Hub, Stats, Themes -->
+    <section id="more-screens" class="gallery-section">
+      <div class="section-head">
+        <h2>Power tools under a playful hood</h2>
+        <p>Serious study features when you need them — Cram Ahead, Practice Mistakes, 30-day heatmaps, and 7 handcrafted themes.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <div class="phone" data-lightbox="screenshots/07_deck_hub.png">
+            <img src="screenshots/07_deck_hub.png" alt="SnapCards Deck Hub with Practice Mistakes, Cram Ahead, and Card Browser" loading="lazy" />
+          </div>
+          <h3>Deck Hub &amp; Targeted Drills</h3>
+          <p>Browse and edit cards, run unscheduled Cram Ahead sessions before exams, or drill only your recent mistakes.</p>
+        </article>
+
+        <article class="gallery-card">
+          <div class="phone" data-lightbox="screenshots/05_stats.png">
+            <img src="screenshots/05_stats.png" alt="SnapCards Study Stats showing 30-day activity heatmap and card maturity" loading="lazy" />
+          </div>
+          <h3>30-Day Stats &amp; Forecast</h3>
+          <p>Inspect your daily review heatmap, retention rate, card maturity breakdown, and upcoming 7-day workload.</p>
+        </article>
+
+        <article class="gallery-card">
+          <div class="phone" data-lightbox="screenshots/06_settings.png">
+            <img src="screenshots/06_settings.png" alt="SnapCards Settings showing 7 Theme Bundles with live mini previews" loading="lazy" />
+          </div>
+          <h3>7 Tactile Theme Bundles</h3>
+          <p>Switch between Boss Rush Galaxy, Zappy Grape Soda, Unicorn Burp, Matcha Frog Pond, and more — with dark mode &amp; SFX controls.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="bottom-cta">
+      <h2>Ready to meet your study companion?</h2>
+      <p>Download SnapCards free on Android. Works 100% offline with zero sign-up, zero ads, and 23 starter decks built right in.</p>
+      <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.johnrongrong.snapcards">
+        ▶ Download SnapCards on Google Play
+      </a>
     </section>
 
     <footer>
       <div>© 2026 SnapCards · <code>com.johnrongrong.snapcards</code></div>
       <div>
-        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
         <a href="mailto:support@snapcards.app">support@snapcards.app</a>
       </div>
     </footer>
+  </main>
+
+  <!-- Full-size Screenshot Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full size screenshot preview">
+    <img id="lightbox-img" src="" alt="" />
   </div>
+
+  <script>
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('[data-lightbox]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const img = el.querySelector('img');
+        lbImg.src = el.getAttribute('data-lightbox');
+        lbImg.alt = img ? img.alt : 'SnapCards screenshot';
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lb.classList.remove('open');
+    });
+  </script>
 </body>
 </html>
