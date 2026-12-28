@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapCards — Spaced-Repetition Flashcards &amp; Pet Boss Battles</title>
+  <meta name="description" content="Master languages, exams, trivia, and coding with offline-first spaced-repetition flashcards and animated pet boss battles." />
+  <style>
+    :root {
+      --bg: #0f1024;
+      --surface: #181a36;
+      --surface-2: #21244a;
+      --ink: #f8fafc;
+      --muted: #b6bdd8;
+      --accent: #a855f7;
+      --accent-2: #38bdf8;
+      --gold: #facc15;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f4ff;
+        --surface: #ffffff;
+        --surface-2: #f0ecff;
+        --ink: #1e1b4b;
+        --muted: #52527a;
+        --accent: #7c3aed;
+        --accent-2: #0284c7;
+        --gold: #d97706;
+        --border: rgba(30, 27, 75, 0.12);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, rgba(168,85,247,0.18), transparent 45%), var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--ink); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 28px;
+      text-align: center;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+    .subtitle {
+      max-width: 600px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 0.96rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">SnapCards</div>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:support@snapcards.app">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">Offline-First Flashcards &amp; RPG Study</div>
+      <h1>Study faster. Level up your pet. Defeat daily bosses.</h1>
+      <p class="subtitle">
+        SnapCards combines proven spaced-repetition flashcards with animated animal companions,
+        tactile boss battles, and 23 ready-to-study offline decks — with zero accounts or tracking.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.johnrongrong.snapcards">Get it on Google Play</a>
+        <a class="btn btn-secondary" href="privacy.html">Privacy Policy</a>
+      </div>
+    </section>
+
+    <section id="features" class="grid">
+      <div class="card">
+        <h3>23 Free Offline Starter Decks</h3>
+        <p>Start immediately with curated decks for languages, coding, exams, science, and world trivia — or build custom decks.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Spaced Repetition</h3>
+        <p>Adaptive review scheduling keeps due cards front and center, with Practice Mistakes and Cram Ahead drills.</p>
+      </div>
+      <div class="card">
+        <h3>Pet Companions &amp; Boss Battles</h3>
+        <p>Every right answer launches a strike against the daily boss. Build crit streaks, evolve your companion, and earn Star Points.</p>
+      </div>
+      <div class="card">
+        <h3>Wardrobe &amp; 7 Themes</h3>
+        <p>Customize your companion with skins, hats, and outfits, and switch between 7 vibrant light and dark theme bundles.</p>
+      </div>
+      <div class="card">
+        <h3>Daily Quests &amp; Study Stats</h3>
+        <p>Track your 30-day review heatmap, card maturity, retention rate, and 7-day forecast right on your device.</p>
+      </div>
+      <div class="card">
+        <h3>100% Private &amp; Offline</h3>
+        <p>No sign-up, no ads, and no personal data collection. All your decks and study history stay locally on your device.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 SnapCards · <code>com.johnrongrong.snapcards</code></div>
+      <div>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="mailto:support@snapcards.app">support@snapcards.app</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
