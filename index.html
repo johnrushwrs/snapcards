@@ -7,7 +7,7 @@
   <meta name="description" content="Turn daily flashcards into pet boss battles. 23 free offline starter decks, smart spaced repetition, daily quests, wardrobe customization, and 100% privacy." />
   <meta property="og:title" content="SnapCards — Flashcards Meet Pet Boss Battles" />
   <meta property="og:description" content="Master languages, coding, exams, and trivia with animated pet companions, boss battles, and 23 free offline starter decks." />
-  <meta property="og:image" content="screenshots/03_boss_battle.png" />
+  <meta property="og:image" content="screenshots/03a_boss_hit.png" />
   <style>
     :root {
       --bg: #f5f4ff;
@@ -391,6 +391,50 @@
     .cuj-backdrop .phone:hover {
       transform: translateY(-5px);
     }
+    .cuj-dual-backdrop {
+      padding: 24px 22px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, var(--surface-soft), color-mix(in srgb, var(--accent) 14%, var(--surface)));
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .dual-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .dual-slot .phone {
+      width: 208px;
+    }
+    .dual-slot .phone:hover {
+      transform: translateY(-5px);
+    }
+    .dual-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .dual-pill.hit {
+      background: color-mix(in srgb, var(--emerald) 18%, var(--surface));
+      color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+    }
+    .dual-pill.miss {
+      background: rgba(239, 68, 68, 0.14);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
 
     /* 3-Phone Gallery for Deck Hub, Stats, Themes */
     .gallery-section {
@@ -523,6 +567,8 @@
       .phone-hero-left, .phone-hero-right { display: none; }
       .cuj-backdrop { padding: 20px; }
       .cuj-backdrop .phone { width: 235px; }
+      .cuj-dual-backdrop { grid-template-columns: 1fr; padding: 18px; }
+      .dual-slot .phone { width: 225px; }
     }
   </style>
 </head>
@@ -569,8 +615,8 @@
         <div class="phone phone-hero-left" data-lightbox="screenshots/02_home.png">
           <img src="screenshots/02_home.png" alt="SnapCards Home screen with Battle Decks, Daily Quests, and Starter Decks" />
         </div>
-        <div class="phone phone-hero-center" data-lightbox="screenshots/03_boss_battle.png">
-          <img src="screenshots/03_boss_battle.png" alt="SnapCards Boss Battle Arena with Cat companion fighting Oni Boss during Spanish quiz" />
+        <div class="phone phone-hero-center" data-lightbox="screenshots/03a_boss_hit.png">
+          <img src="screenshots/03a_boss_hit.png" alt="SnapCards Boss Battle Arena showing critical hit cross-slash on Oni Boss" />
         </div>
         <div class="phone phone-hero-right" data-lightbox="screenshots/04_wardrobe.png">
           <img src="screenshots/04_wardrobe.png" alt="SnapCards Wardrobe and Skins screen with live pet preview" />
@@ -661,9 +707,18 @@
             </ul>
           </div>
           <div class="cuj-visual">
-            <div class="cuj-backdrop">
-              <div class="phone" data-lightbox="screenshots/03_boss_battle.png">
-                <img src="screenshots/03_boss_battle.png" alt="SnapCards live Boss Battle Arena with Spanish flashcard quiz" loading="lazy" />
+            <div class="cuj-dual-backdrop">
+              <div class="dual-slot">
+                <span class="dual-pill hit">✓ Right Answer · Boss Hit</span>
+                <div class="phone" data-lightbox="screenshots/03a_boss_hit.png">
+                  <img src="screenshots/03a_boss_hit.png" alt="SnapCards Boss getting hit with Anime Cross-Slash CRIT -25 on right answer" loading="lazy" />
+                </div>
+              </div>
+              <div class="dual-slot">
+                <span class="dual-pill miss">✕ Wrong Answer · Boss Strikes</span>
+                <div class="phone" data-lightbox="screenshots/03b_animal_hit.png">
+                  <img src="screenshots/03b_animal_hit.png" alt="SnapCards Owl companion getting slammed against wall by Oni Boss on wrong answer" loading="lazy" />
+                </div>
               </div>
             </div>
           </div>
@@ -709,8 +764,8 @@
         </article>
 
         <article class="gallery-card">
-          <div class="phone" data-lightbox="screenshots/05_stats.png">
-            <img src="screenshots/05_stats.png" alt="SnapCards Study Stats showing 30-day activity heatmap and card maturity" loading="lazy" />
+          <div class="phone" data-lightbox="screenshots/05_stats.png?v=2">
+            <img src="screenshots/05_stats.png?v=2" alt="SnapCards Study Stats showing populated 30-day activity heatmap with varied green intensity, 96% retention, and card maturity" loading="lazy" />
           </div>
           <h3>30-Day Stats &amp; Forecast</h3>
           <p>Inspect your daily review heatmap, retention rate, card maturity breakdown, and upcoming 7-day workload.</p>
